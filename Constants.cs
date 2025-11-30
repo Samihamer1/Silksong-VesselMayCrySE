@@ -36,6 +36,7 @@ namespace VesselMayCrySE
         public static readonly string DEVILSWORD = "DEVILSWORD";
         public static readonly string KINGCERBERUS = "KINGCERBERUS";
         public static readonly string BALROG = "BALROG";
+        public static readonly string BALROGKICK = "BALROGKICK";
         public static readonly string REACTOR = "REACTOR";
         public static readonly string DRIVE = "DRIVE";
         public static readonly string ROUNDTRIP = "ROUNDTRIP";
@@ -44,6 +45,7 @@ namespace VesselMayCrySE
         public static readonly string HOTSTUFF = "HOTSTUFF";
         public static readonly string THUNDERCLAP = "THUNDERCLAP";
         public static readonly string ICEAGE = "ICEAGE";
+        public static readonly string WALTERMOVE = "WALTERMOVE";
     }
 
     internal static class AttackNames

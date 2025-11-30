@@ -15,6 +15,22 @@
             },
             "loop": false,
             "loopfromframe": 0
+        },
+        "FlyDragonEffect1": {
+            "fps": 24,
+            "triggers": {
+                "1": ""
+            },
+            "loop": false,
+            "loopfromframe": 0
+        },
+        "FlyDragonEffect2": {
+            "fps": 24,
+            "triggers": {
+                "1": ""
+            },
+            "loop": false,
+            "loopfromframe": 0
         }
     },
     "cloned": {
@@ -38,10 +54,48 @@
             "library": "Witch",
             "fps": 24
         },
+        "Fly Dragon Punch 1": {
+            "original": "Dash Attack 1",
+            "library": "Witch",
+            "fps": 16
+        },
+        "Fly Dragon Punch 2": {
+            "original": "Dash Upper",
+            "library": "Reaper",
+            "fps": 32
+        },
         "Dash Attack Recover": {
             "original": "Dash Attack Recover",
             "library": "Witch",
             "fps": 24
+        },
+        "WalterMoveAntic": {
+            "original": "Parry Stance",
+            "library": "Hunter",
+            "fps": 18
+        },
+        "WalterMove": {
+            "original": "Skid End 1",
+            "library": "Hunter",
+            "fps": 12
+        },
+        "WalterMoveRecover": {
+            "original": "Parry Recovery Skid",
+            "library": "Hunter",
+            "fps": 10
+        },
+        "MiddleBreakEffect": {
+            "original": "Drill Grind Effect Charged",
+            "library": "Architect",
+            "triggers": {
+                "1": ""
+            },
+            "fps": 36
+        },
+        "MiddleBreak": {
+            "original": "Slash_Charged",
+            "library": "Architect",
+            "fps": 36
         }
     }
 }

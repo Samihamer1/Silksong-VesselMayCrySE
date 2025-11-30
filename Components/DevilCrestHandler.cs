@@ -206,6 +206,15 @@ namespace VesselMayCrySE.Components
             EquipWeapon(devilSword);
         }
 
+        public void ModeSwitch()
+        {
+            if (equippedWeapon is WeaponModeBase weaponMode)
+            {
+                weaponMode.GetParentWeapon().ModeSwitch();
+                EquipWeapon(weaponMode.GetParentWeapon().GetCurrentWeapon());
+            }
+        }
+
         private void CycleWeapon()
         {
             if (!IsDevilEquipped()) { return; }
@@ -250,6 +259,11 @@ namespace VesselMayCrySE.Components
 
         private void EquipWeapon(WeaponBase weapon)
         {
+            if (weapon is ModeWeaponBase modeweapon)
+            {
+                weapon = modeweapon.GetCurrentWeapon();
+            }
+
             HeroControllerConfig config = weapon.config.GetConfig();
             HeroController.ConfigGroup group = weapon.GetConfigGroup();
             group.Config = config;

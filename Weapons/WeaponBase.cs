@@ -48,7 +48,7 @@ namespace VesselMayCrySE.Weapons
             return handler.isWeaponEquipped(this);
         }
 
-        public void Initialise()
+        public virtual void Initialise()
         {
 
             InitNailArt(cycloneSlash, NailArtType.CycloneSlash);
@@ -93,22 +93,22 @@ namespace VesselMayCrySE.Weapons
 
         }
 
-        public void UpSpell()
+        public virtual void UpSpell()
         {
             Spell(upSpell);
         }
 
-        public void HorizontalSpell()
+        public virtual void HorizontalSpell()
         {
             Spell(horizontalSpell);
         }
 
-        public void DownSpell()
+        public virtual void DownSpell()
         {
             Spell(downSpell);
         }
 
-        public HeroController.ConfigGroup GetConfigGroup()
+        public virtual HeroController.ConfigGroup GetConfigGroup()
         {
             return configGroup;
         }
@@ -127,7 +127,7 @@ namespace VesselMayCrySE.Weapons
             attack.CreateAttack();
         }
 
-        public string GetWeaponEvent()
+        public virtual string GetWeaponEvent()
         {
             if (weaponEvent == null)
             {
@@ -138,7 +138,7 @@ namespace VesselMayCrySE.Weapons
             return weaponEvent;
         }
 
-        public string? GetName()
+        public virtual string? GetName()
         {
             return name;
         }

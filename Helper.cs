@@ -201,6 +201,14 @@ namespace VesselMayCrySE
             return hornetOwnerDefault;
         }
 
+        public static void HaltHornet()
+        {
+            HeroController.instance.RelinquishControl();
+            HeroController.instance.StopAnimationControl();
+            HeroController.instance.AffectedByGravity(false);
+            HeroController.instance.gameObject.GetComponent<Rigidbody2D>().SetVelocity(0, 0);
+        }
+
         /// <summary>
         /// Adds a method that plays an animation clip on hornet. Only use when hornet is created already.
         /// </summary>

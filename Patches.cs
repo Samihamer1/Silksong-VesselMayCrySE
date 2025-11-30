@@ -106,16 +106,28 @@ public static class Patches
     //Patching TakeDamage to know when player was hit
     [HarmonyPatch(typeof(HeroController), nameof(HeroController.instance.TakeDamage), typeof(GameObject), typeof(GlobalEnums.CollisionSide), typeof(int), typeof(GlobalEnums.HazardType), typeof(GlobalEnums.DamagePropertyFlags))]
     [HarmonyPrefix]
-    private static void SendGotHitToManager(ref int damageAmount)
+    private static bool SendGotHitToManager(ref int damageAmount)
     {
-        if (HeroController.instance == null) { return; }
-        if (!HeroController.instance.CanTakeDamage()) { return; }
+        if (HeroController.instance == null) { return true; }
+        if (!HeroController.instance.CanTakeDamage()) { return true; }
 
         DevilCrestHandler handler = HeroController.instance.GetComponent<DevilCrestHandler>();
-        if (handler == null) { return; }
-        
+        if (handler == null) { return true; }
+
+        //Walter move invulnerability check
+        //Unsure if this should be here, but fine for now
+        //Add support for double hitting attacks later
+        PlayMakerFSM spellFSM = HeroController.instance.silkSpecialFSM;
+        if (spellFSM != null) { 
+            if (spellFSM.ActiveStateName == "Walter Move Antic") {
+                spellFSM.SendEvent("MOVE");
+                return false; //Negate damage
+            }
+        }
 
         handler.GotHit();
+
+        return true;
     }
 
     //for the skill icons

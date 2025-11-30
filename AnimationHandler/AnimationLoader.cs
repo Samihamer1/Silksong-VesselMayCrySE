@@ -327,7 +327,7 @@ namespace VesselMayCrySE.AnimationHandler
 
             //Setup animation clip
             tk2dSpriteAnimationClip clip = new tk2dSpriteAnimationClip();
-            clip.name = animationName;
+            clip.name = clipName;
             clip.fps = animData.fps;
             clip.frames = frameList;
             clip.wrapMode = wrapMode;

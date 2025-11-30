@@ -54,6 +54,12 @@
             "loop": false,
             "loopfromframe": 0
         },
+        "DriveAntic": {
+            "fps": 12,
+            "triggers": {},
+            "loop": false,
+            "loopfromframe": 0
+        },
         "Dashstab": {
             "fps": 18,
             "triggers": {},

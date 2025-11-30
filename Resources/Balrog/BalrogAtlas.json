@@ -48,9 +48,81 @@
         "y": 0.5
       }
     },
-    "BalrogSprites/Slash/1.png": {
+    "BalrogSprites/FlyDragonEffect2/1.png": {
       "frame": {
         "x": 106,
+        "y": 0,
+        "w": 176,
+        "h": 193
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 23,
+        "y": 28,
+        "w": 176,
+        "h": 193
+      },
+      "sourceSize": {
+        "w": 232,
+        "h": 247
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "BalrogSprites/FlyDragonEffect2/4.png": {
+      "frame": {
+        "x": 0,
+        "y": 410,
+        "w": 172,
+        "h": 193
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 23,
+        "y": 28,
+        "w": 172,
+        "h": 193
+      },
+      "sourceSize": {
+        "w": 232,
+        "h": 247
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "BalrogSprites/FlyDragonEffect2/2.png": {
+      "frame": {
+        "x": 144,
+        "y": 193,
+        "w": 171,
+        "h": 192
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 23,
+        "y": 28,
+        "w": 171,
+        "h": 192
+      },
+      "sourceSize": {
+        "w": 232,
+        "h": 247
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "BalrogSprites/Slash/1.png": {
+      "frame": {
+        "x": 282,
         "y": 0,
         "w": 136,
         "h": 181
@@ -72,10 +144,82 @@
         "y": 0.5
       }
     },
-    "BalrogSprites/SlashEffect/3.png": {
+    "BalrogSprites/FlyDragonEffect1/4.png": {
       "frame": {
         "x": 0,
-        "y": 410,
+        "y": 603,
+        "w": 140,
+        "h": 105
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 21,
+        "y": 10,
+        "w": 140,
+        "h": 105
+      },
+      "sourceSize": {
+        "w": 203,
+        "h": 139
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "BalrogSprites/FlyDragonEffect1/3.png": {
+      "frame": {
+        "x": 0,
+        "y": 708,
+        "w": 140,
+        "h": 101
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 21,
+        "y": 10,
+        "w": 140,
+        "h": 101
+      },
+      "sourceSize": {
+        "w": 203,
+        "h": 139
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "BalrogSprites/FlyDragonEffect1/2.png": {
+      "frame": {
+        "x": 0,
+        "y": 809,
+        "w": 143,
+        "h": 88
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 21,
+        "y": 10,
+        "w": 143,
+        "h": 88
+      },
+      "sourceSize": {
+        "w": 203,
+        "h": 139
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "BalrogSprites/SlashEffect/3.png": {
+      "frame": {
+        "x": 140,
+        "y": 603,
         "w": 150,
         "h": 71
       },
@@ -98,8 +242,8 @@
     },
     "BalrogSprites/SlashEffectAlt/1.png": {
       "frame": {
-        "x": 144,
-        "y": 181,
+        "x": 140,
+        "y": 674,
         "w": 161,
         "h": 67
       },
@@ -122,8 +266,8 @@
     },
     "BalrogSprites/SlashEffect/1.png": {
       "frame": {
-        "x": 144,
-        "y": 248,
+        "x": 140,
+        "y": 741,
         "w": 122,
         "h": 63
       },
@@ -146,8 +290,8 @@
     },
     "BalrogSprites/SlashEffect/2.png": {
       "frame": {
-        "x": 144,
-        "y": 311,
+        "x": 172,
+        "y": 385,
         "w": 133,
         "h": 58
       },
@@ -170,8 +314,8 @@
     },
     "BalrogSprites/SlashEffectAlt/2.png": {
       "frame": {
-        "x": 266,
-        "y": 248,
+        "x": 172,
+        "y": 443,
         "w": 146,
         "h": 57
       },
@@ -192,10 +336,34 @@
         "y": 0.5
       }
     },
+    "BalrogSprites/FlyDragonEffect1/1.png": {
+      "frame": {
+        "x": 305,
+        "y": 385,
+        "w": 137,
+        "h": 53
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 21,
+        "y": 10,
+        "w": 137,
+        "h": 53
+      },
+      "sourceSize": {
+        "w": 203,
+        "h": 139
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
     "BalrogSprites/SlashEffectAlt/3.png": {
       "frame": {
-        "x": 242,
-        "y": 0,
+        "x": 172,
+        "y": 500,
         "w": 127,
         "h": 52
       },
@@ -216,9 +384,33 @@
         "y": 0.5
       }
     },
+    "BalrogSprites/FlyDragonEffect2/3.png": {
+      "frame": {
+        "x": 144,
+        "y": 193,
+        "w": 171,
+        "h": 192
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 23,
+        "y": 28,
+        "w": 171,
+        "h": 192
+      },
+      "sourceSize": {
+        "w": 232,
+        "h": 247
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
     "BalrogSprites/Slash/5.png": {
       "frame": {
-        "x": 106,
+        "x": 282,
         "y": 0,
         "w": 136,
         "h": 181
@@ -271,8 +463,8 @@
     "image": "BalrogAtlas.png",
     "format": "RGBA8888",
     "size": {
-      "w": 412,
-      "h": 481
+      "w": 442,
+      "h": 897
     },
     "scale": 1
   }
