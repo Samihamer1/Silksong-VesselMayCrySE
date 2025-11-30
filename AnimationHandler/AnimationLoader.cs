@@ -71,7 +71,7 @@ namespace VesselMayCrySE.AnimationHandler
         /// A set of deserialisation classes for the loading of animation data, custom and cloned.
         /// For this implementation, frames start count at 1 and not 0. 
         /// In the below example, 'CustomAnimationName' must match with, for example, 'AnimationName1' mentioned in the summary for the AtlasRoot deserialisation class.
-        /// Also, 'LibraryToCloneFrom' must be one of the following: ['Hunter', 'Witch', 'Reaper', 'Architect', 'Shaman', 'Wanderer']
+        /// Also, 'LibraryToCloneFrom' must be one of the following: ['Hunter', 'Witch', 'Reaper', 'Architect', 'Shaman', 'Wanderer', 'Beast', 'Cloakless']
         /// The format for the JSON is as such:
         /// {
         ///     "custom": {
