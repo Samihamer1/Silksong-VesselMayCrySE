@@ -11,6 +11,16 @@ namespace VesselMayCrySE.AnimationHandler
 {
     public static class AnimationLoader
     {
+        /// <summary>
+        /// A set of deserialisation classes for the extraction of sprite frames from an atlas
+        /// The atlas png and json file are compatible with the default settings of the Free Texture Packer tool by Alexander Norinchak
+        /// https://github.com/odrick/free-tex-packer
+        /// For this implementation, frames start count at 1 and not 0. 
+        /// The structure of the atlas should be as such:
+        /// RootFolder/AnimationName1/1.png
+        /// RootFolder/AnimationName1/2.png
+        /// RootFolder/AnimationName2/1.png
+        /// </summary>
         #region Deserialisation classes for AtlasRoot
         public class Frame
         {
@@ -57,6 +67,40 @@ namespace VesselMayCrySE.AnimationHandler
 
         #endregion
 
+        /// <summary>
+        /// A set of deserialisation classes for the loading of animation data, custom and cloned.
+        /// For this implementation, frames start count at 1 and not 0. 
+        /// In the below example, 'CustomAnimationName' must match with, for example, 'AnimationName1' mentioned in the summary for the AtlasRoot deserialisation class.
+        /// Also, 'LibraryToCloneFrom' must be one of the following: ['Hunter', 'Witch', 'Reaper', 'Architect', 'Shaman', 'Wanderer']
+        /// The format for the JSON is as such:
+        /// {
+        ///     "custom": {
+        ///         "CustomAnimationName": {
+        ///             "fps" : integer,
+        ///             "triggers": {
+        ///                 "frameNumber": "TriggerEventName",
+        ///                 ...
+        ///             },
+        ///             "loop": bool,
+        ///             "loopfromframe": integer
+        ///         }
+        ///     },
+        ///     "cloned": {
+        ///         "ClonedAnimationName": {
+        ///             "original": "AnimationNameToClone",
+        ///             "library": "LibraryToCloneFrom",
+        ///             "fps": integer,
+        ///             "triggers": {
+        ///                 "frameNumber": "TriggerEventName",
+        ///                 ...
+        ///             }
+        ///         }
+        ///     }
+        /// }
+        /// 
+        /// 
+        /// (currently, loopFromFrame is not implemented)
+        /// </summary>
         #region Deseralisation classes for AnimationDatabase
 
         public class AnimationDatabase
@@ -90,6 +134,14 @@ namespace VesselMayCrySE.AnimationHandler
 
         #endregion
 
+        /// <summary>
+        /// Loads a sprite atlas, its json, and the animation data for the sprites.
+        /// Adds the created animations to the given tk2dSpriteAnimation library.
+        /// </summary>
+        /// <param name="library">The library to load clips to</param>
+        /// <param name="atlasPath">The embedded resource path of the atlas png</param>
+        /// <param name="atlasJsonPath">The embedded resource path of the atlas json</param>
+        /// <param name="animDataJsonPath">The embedded resource path of the animation data json</param>
         public static void LoadAtlasAnimationsTo(tk2dSpriteAnimation library, string atlasPath, string atlasJsonPath, string animDataJsonPath)
         {
             Texture2D atlasTexture = ResourceLoader.LoadTexture2D(atlasPath);
@@ -114,6 +166,12 @@ namespace VesselMayCrySE.AnimationHandler
             }
         }
 
+        /// <summary>
+        /// Loads cloned animations to the given library.
+        /// Used generally only in LoadAtlasAnimationsTo(...)
+        /// </summary>
+        /// <param name="library">Library to load clips to</param>
+        /// <param name="clonedAnimationData">Dictionary of ClonedAnimationData</param>
         private static void LoadClonedAnimationsTo(tk2dSpriteAnimation library, Dictionary<string, ClonedAnimationData> clonedAnimationData)
         {
             foreach (string animationName in clonedAnimationData.Keys)
@@ -175,6 +233,14 @@ namespace VesselMayCrySE.AnimationHandler
             }
         }
 
+        /// <summary>
+        /// Loads custom animations from a texture of the atlas, its data, and a dictionary of CustomAnimationData
+        /// Used generally only in LoadAtlasAnimationsTo(...)
+        /// </summary>
+        /// <param name="library">Library to load animations to</param>
+        /// <param name="atlasTexture"></param>
+        /// <param name="atlasData"></param>
+        /// <param name="customAnimationData"></param>
         private static void LoadCustomAnimationsTo(tk2dSpriteAnimation library, Texture2D atlasTexture, AtlasRoot atlasData, Dictionary<string, CustomAnimationData> customAnimationData)
         {
             //Loads only custom animations from the atlas into the library
@@ -296,6 +362,16 @@ namespace VesselMayCrySE.AnimationHandler
             }
         }
 
+        /// <summary>
+        /// Load a single animation to a library
+        /// Really should only be used by LoadAtlasAnimationsTo(...)
+        /// </summary>
+        /// <param name="library">Library to load clips into</param>
+        /// <param name="animationName">Animation name, or the prefix for each sprite name in the collection</param>
+        /// <param name="clipName">The name given to the created animation clip</param>
+        /// <param name="data">The tk2dSpriteCollectionData with the frames of the animation within</param>
+        /// <param name="animData">The CustomAnimationData for this animation</param>
+        /// <param name="frameCount">The number of frames within this animation</param>
         private static void LoadSingleAnimationTo(tk2dSpriteAnimation library, string animationName, string clipName, tk2dSpriteCollectionData data, CustomAnimationData animData, int frameCount)
         {
             List<tk2dSpriteAnimationClip> list = library.clips.ToList<tk2dSpriteAnimationClip>();
