@@ -31,6 +31,14 @@
             },
             "loop": false,
             "loopfromframe": 0
+        },
+        "ChangeKickEffect": {
+            "fps": 24,
+            "triggers": {
+                "1": ""
+            },
+            "loop": false,
+            "loopfromframe": 0
         }
     },
     "cloned": {
@@ -96,6 +104,11 @@
             "original": "Slash_Charged",
             "library": "Architect",
             "fps": 36
+        },
+        "ChangeKick": {
+            "original": "SlashAlt",
+            "library": "Cloakless",
+            "fps": 30
         }
     }
 }

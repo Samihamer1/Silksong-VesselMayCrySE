@@ -1,0 +1,19 @@
+﻿{
+    "custom": {
+        "ChangeBlowEffect": {
+            "fps": 24,
+            "triggers": {
+                "1": ""
+            },
+            "loop": false,
+            "loopfromframe": 0
+        }
+    },
+    "cloned": {
+        "ChangeBlow": {
+            "original": "Slash_Charged",
+            "library": "Witch",
+            "fps": 30
+        }
+    }
+}

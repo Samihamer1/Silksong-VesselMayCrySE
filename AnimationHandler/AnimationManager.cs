@@ -18,9 +18,7 @@ namespace VesselMayCrySE.AnimationHandler
         private static GameObject? DevilSwordAnimator;
         private static GameObject? KingCerberusAnimator;
         private static GameObject? BalrogAnimator;
-        
-        //I know hard-coding png dimensions is a bad idea. I MIGHT fix it.
-        //Just let me cook first, alright?
+        private static GameObject? BalrogKickAnimator;
         public static void InitAnimations()
         {
 
@@ -50,7 +48,7 @@ namespace VesselMayCrySE.AnimationHandler
 
             #endregion
 
-            #region Balrog animations
+            #region Balrog Blow animations
 
             BalrogAnimator = CreateAnimationObject("Balrog Animations");
 
@@ -59,6 +57,17 @@ namespace VesselMayCrySE.AnimationHandler
                 "VesselMayCrySE.Resources.Balrog.BalrogAtlas.png",
                 "VesselMayCrySE.Resources.Balrog.BalrogAtlas.json",
                 "VesselMayCrySE.Resources.Balrog.BalrogData.json");
+
+            #endregion
+
+            #region Balrog Kick animations
+
+            BalrogKickAnimator = CreateAnimationObject("Balrog Kick Animations");
+            //Balrog Kick animations
+            AnimationLoader.LoadAtlasAnimationsTo(GetBalrogKickAnimator(),
+                "VesselMayCrySE.Resources.Balrog.BalrogKickAtlas.png",
+                "VesselMayCrySE.Resources.Balrog.BalrogKickAtlas.json",
+                "VesselMayCrySE.Resources.Balrog.BalrogKickData.json");
 
             #endregion
         }
@@ -91,6 +100,16 @@ namespace VesselMayCrySE.AnimationHandler
                 return null;
             }
             return BalrogAnimator.GetComponent<tk2dSpriteAnimator>().library;
+        }
+
+        internal static tk2dSpriteAnimation? GetBalrogKickAnimator()
+        {
+            if (BalrogKickAnimator == null)
+            {
+                VesselMayCrySEPlugin.Instance.LogError("Balrog Kick animator not found");
+                return null;
+            }
+            return BalrogKickAnimator.GetComponent<tk2dSpriteAnimator>().library;
         }
 
         public static IEnumerator PlayAnimationThenDestroy(tk2dSpriteAnimator animator, string animationName)

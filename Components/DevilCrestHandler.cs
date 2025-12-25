@@ -26,6 +26,9 @@ namespace VesselMayCrySE.Components
         private StyleMeter? styleMeter;
         private DevilTrigger? devilTrigger;
 
+        //passives
+        private BalrogPassives? balrogPassives;
+
         private GameObject? chaserRoot;
         private GameObject[] chaserBlades = new GameObject[4];
         private int currentChaserIndex = 0;
@@ -33,6 +36,9 @@ namespace VesselMayCrySE.Components
         private const int CAST_QUEUESTEPS = 5;
         private bool castQueuing = false;
         private int castQueueSteps = 0;
+
+        //stored times
+        private float lastDash = 0;
 
         private bool airCharge = true; //used for reactor bounce
 
@@ -49,6 +55,8 @@ namespace VesselMayCrySE.Components
         private void Awake()
         {
             Instance = this;
+
+            balrogPassives = gameObject.AddComponent<BalrogPassives>();
         }
 
         public void Start()
@@ -394,6 +402,21 @@ namespace VesselMayCrySE.Components
             return airCharge;
         }
 
+        public void Dashed()
+        {
+            lastDash = Time.time;
+
+            if (balrogPassives != null)
+            {
+                balrogPassives.PrepareWelter();
+            }
+        }
+
+        public float GetLastDashTime()
+        {
+            return lastDash;
+        }
+
         public void HitLanded(HitInstance instance)
         {
             if (!instance.IsHeroDamage) { return; }
@@ -412,6 +435,15 @@ namespace VesselMayCrySE.Components
         {
             return styleMeter;
         }
+
+        #region passives
+
+        public BalrogPassives? GetBalrogPassives()
+        {
+            return balrogPassives;
+        }
+
+        #endregion
 
         #region helpers
 

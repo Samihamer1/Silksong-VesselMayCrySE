@@ -1,0 +1,87 @@
+{
+  "frames": {
+    "BalrogKickSprites/ChangeBlowEffect/2.png": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 40
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 23,
+        "y": 33,
+        "w": 112,
+        "h": 40
+      },
+      "sourceSize": {
+        "w": 163,
+        "h": 100
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "BalrogKickSprites/ChangeBlowEffect/3.png": {
+      "frame": {
+        "x": 112,
+        "y": 0,
+        "w": 70,
+        "h": 18
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 24,
+        "y": 33,
+        "w": 70,
+        "h": 18
+      },
+      "sourceSize": {
+        "w": 163,
+        "h": 100
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "BalrogKickSprites/ChangeBlowEffect/1.png": {
+      "frame": {
+        "x": 182,
+        "y": 0,
+        "w": 67,
+        "h": 11
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 78,
+        "y": 61,
+        "w": 67,
+        "h": 11
+      },
+      "sourceSize": {
+        "w": 163,
+        "h": 100
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    }
+  },
+  "meta": {
+    "app": "http://free-tex-packer.com",
+    "version": "0.6.7",
+    "image": "BalrogKickAtlas.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 249,
+      "h": 40
+    },
+    "scale": 1
+  }
+}

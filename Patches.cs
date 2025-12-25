@@ -103,31 +103,59 @@ public static class Patches
         hitInstance.Multiplier *= 0.75f; //Reduce player damage by 25% while using Devil.
     }
 
-    //Patching TakeDamage to know when player was hit
-    [HarmonyPatch(typeof(HeroController), nameof(HeroController.instance.TakeDamage), typeof(GameObject), typeof(GlobalEnums.CollisionSide), typeof(int), typeof(GlobalEnums.HazardType), typeof(GlobalEnums.DamagePropertyFlags))]
-    [HarmonyPrefix]
-    private static bool SendGotHitToManager(ref int damageAmount)
+    //function for both TakeDamage and TakeQuickDamage
+    private static bool GotHit()
     {
         if (HeroController.instance == null) { return true; }
-        if (!HeroController.instance.CanTakeDamage()) { return true; }
-
         DevilCrestHandler handler = HeroController.instance.GetComponent<DevilCrestHandler>();
         if (handler == null) { return true; }
 
         //Walter move invulnerability check
         //Unsure if this should be here, but fine for now
-        //Add support for double hitting attacks later
-        PlayMakerFSM spellFSM = HeroController.instance.silkSpecialFSM;
-        if (spellFSM != null) { 
-            if (spellFSM.ActiveStateName == "Walter Move Antic") {
-                spellFSM.SendEvent("MOVE");
+
+        BalrogPassives? balrogPassives = handler.GetBalrogPassives();
+        if (balrogPassives != null)
+        {
+            if (balrogPassives.CanWelter())
+            {
+                balrogPassives.ActivateWelter();
                 return false; //Negate damage
             }
         }
 
+        //As usual invulnerability check
+        if (!HeroController.instance.CanTakeDamage()) { return true; }
+
         handler.GotHit();
 
         return true;
+    }
+
+    //Patching TakeDamage to know when player was hit
+    [HarmonyPatch(typeof(HeroController), nameof(HeroController.instance.TakeDamage), typeof(GameObject), typeof(GlobalEnums.CollisionSide), typeof(int), typeof(GlobalEnums.HazardType), typeof(GlobalEnums.DamagePropertyFlags))]
+    [HarmonyPrefix]
+    private static bool SendGotHitToManager(ref int damageAmount)
+    {
+        return GotHit();
+    }
+
+    //Patching TakeQuickDamage to do the same as above
+    [HarmonyPatch(typeof(HeroController), nameof(HeroController.instance.TakeQuickDamage), typeof(int), typeof(bool), typeof(bool))]
+    [HarmonyPrefix]
+    private static bool SendQuickGotHitToManager(ref int damageAmount)
+    {
+        return GotHit();
+    }
+
+
+    //letting devilcrest know that we dashed
+    [HarmonyPatch(typeof(HeroController), nameof(HeroController.Dash))]
+    [HarmonyPostfix]
+    private static void DashPatch()
+    {
+        DevilCrestHandler? handler = DevilCrestHandler.Instance;
+        if (handler == null) { return; }
+        handler.Dashed();
     }
 
     //for the skill icons

@@ -27,7 +27,7 @@ namespace VesselMayCrySE.Weapons
             weaponEvent = EventNames.BALROG;
             dashSlash = new FlyDragon();
             cycloneSlash = new MiddleBreak();
-            //greatSlash = new HotStuff();
+            greatSlash = new ChangeKick();
             specialDownSlash = new BalrogDownslash(objectInfo.slashDownObject);
             specialDashStab = new BalrogDashstab(handler);
 
